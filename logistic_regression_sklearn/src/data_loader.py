@@ -19,7 +19,7 @@ def load_data(data_dir, img_size=(64, 64)):
             continue
             
         files = os.listdir(path)
-        # tqdm affiche une barre de progression
+        # affiche une barre de progression
         for file in tqdm(files, desc=f"Chargement {category}"):
             if file.lower().endswith(('.png', '.jpg', '.jpeg')):
                 try:
