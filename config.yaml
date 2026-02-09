@@ -1,0 +1,19 @@
+# Configuration for Logistic Regression Baseline Model
+
+model:
+  # Logistic Regression parameters
+  max_iter: 1000
+  random_state: 42
+  solver: 'lbfgs'
+  C: 1.0
+  penalty: 'l2'
+  class_weight: null  # Can be 'balanced' or null
+  
+training:
+  test_size: 0.2
+  random_state: 42
+  
+data:
+  # Feature engineering
+  scale_features: true
+  handle_missing: 'mean'  # Options: 'mean', 'median', 'drop'
