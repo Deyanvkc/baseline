@@ -1,0 +1,16 @@
+# Data
+data/chest_Xray/
+data/raw/
+
+# Environment
+venv/
+__pycache__/
+*.pyc
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
