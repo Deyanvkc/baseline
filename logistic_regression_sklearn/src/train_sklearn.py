@@ -6,12 +6,11 @@ from sklearn.metrics import accuracy_score, confusion_matrix, classification_rep
 from src.data_loader import load_data, split_data
 
 def main():
-    # --- Configuration ---
-    # Chemins vers les données (structure train/test)
-    BASE_DIR = os.path.join("..", "data", "chest_Xray")
+    # Chemins des données (racine du projet -> data/chest_Xray)
+    BASE_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "data", "chest_Xray")
     TRAIN_DIR = os.path.join(BASE_DIR, "train")
     TEST_DIR = os.path.join(BASE_DIR, "test")
-    IMG_SIZE = (64, 64) # Taille réduite pour la rapidité
+    IMG_SIZE = (64, 64)
     
     # 1. Chargement des données
     try:
