@@ -1,6 +1,5 @@
 # Data
-data/chest_Xray/
-data/raw/
+data
 
 # Environment
 venv/
