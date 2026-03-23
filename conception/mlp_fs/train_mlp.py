@@ -117,16 +117,25 @@ def conversion_img(path, data_list, target):
         pixels = divisionPixel(pixels)  # on divise les pixels par 255 pour les normaliser entre 0 et 1
         target.append(pixels)
 
+def sauvegarde_model(parametres_modele, epochs, neurones):
+    with open(f"models/mlp/model_mlp_{epochs}_{neurones}.json", "w") as fichier:
+        json.dump(parametres_modele, fichier)
+
+def chargement_model(epochs, neurones):
+    with open(f"models/mlp/model_mlp_{epochs}_{neurones}.json", "r") as fichier:
+        modele_charge = json.load(fichier)
+        return modele_charge
+
 # récupération des données d'entrainement
-train_data_normal = os.listdir("data/chest_Xray/train/NORMAL/")
-train_data_pneumonia = os.listdir("data/chest_Xray/train/PNEUMONIA/")
+train_data_normal = os.listdir("../../data/chest_Xray/train/NORMAL/")
+train_data_pneumonia = os.listdir("../../data/chest_Xray/train/PNEUMONIA/")
 
 # on définit X contenant les images aplaties et Y contenant les étiquettes correspondantes (0 pour normal, 1 pour pneumonia)
 X_train = [] # contient toutes tes images aplaties et normalisées
 Y_train = [] # contient la vérité terrain (les étiquettes 0 ou 1)
 
-conversion_img("data/chest_Xray/train/NORMAL/", train_data_normal, X_train)
-conversion_img("data/chest_Xray/train/PNEUMONIA/", train_data_pneumonia, X_train)
+conversion_img("../../data/chest_Xray/train/NORMAL/", train_data_normal, X_train)
+conversion_img("../../data/chest_Xray/train/PNEUMONIA/", train_data_pneumonia, X_train)
 
 neurones = 16
 epochs = 50
@@ -143,13 +152,14 @@ for i in range(len(Y_normal)):
 for i in range(len(Y_pneumonia)):
     Y_train.append(Y_pneumonia[i])
 
-result = train(X_train, Y_train, epochs, learning_rate)
-parametres_modele = { "W1": result[0], "B1": result[1], "W2": result[2], "B2": result[3] }
-with open(f"models/mlp/model_mlp_{epochs}_{neurones}.json", "w") as fichier:
-    json.dump(parametres_modele, fichier)
+result = train(X_train, Y_train, epochs, learning_rate) # Masquer si chargement modele
+parametres_modele = { "W1": result[0], "B1": result[1], "W2": result[2], "B2": result[3] } # Masquer si chargement modele
 
-test_data_normal = os.listdir("data/chest_Xray/test/NORMAL/")
-test_data_pneumonia = os.listdir("data/chest_Xray/test/PNEUMONIA/")
+sauvegarde_model(parametres_modele, epochs, neurones) # Masquer si chargement modele
+# modele_charge = chargement_model(epochs, neurones) # Masquer si sauvegarde modele
+
+test_data_normal = os.listdir("../../data/chest_Xray/test/NORMAL/")
+test_data_pneumonia = os.listdir("../../data/chest_Xray/test/PNEUMONIA/")
 
 X_test = [] # contient toutes tes images aplaties et normalisées
 Y_test = [] # contient la vérité terrain (les étiquettes 0 ou 1)
@@ -164,10 +174,11 @@ for i in range(len(Y_normal_test)):
 for i in range(len(Y_pneumonia_test)):
     Y_test.append(Y_pneumonia_test[i])
 
-conversion_img("data/chest_Xray/test/NORMAL/", test_data_normal, X_test)
-conversion_img("data/chest_Xray/test/PNEUMONIA/", test_data_pneumonia, X_test)
+conversion_img("../../data/chest_Xray/test/NORMAL/", test_data_normal, X_test)
+conversion_img("../../data/chest_Xray/test/PNEUMONIA/", test_data_pneumonia, X_test)
 
-W1, B1, W2, B2 = result
+W1, B1, W2, B2 = result # Masquer si chargement modele
+# W1, B1, W2, B2 = modele_charge["W1"], modele_charge["B1"], modele_charge["W2"], modele_charge["B2"] # Masquer si sauvegarde modele
 bonnes_predictions = 0
 
 # On teste chaque image de l'ensemble de test
